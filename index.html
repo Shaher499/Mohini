@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOHINI (মোহিনী) — Organic Hair &amp; Skin Care | Dhaka</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf8;
+      --forest: #1e3528;
+      --forest-light: #2d4e3b;
+      --sage: #dce4da;
+      --gold: #b88b4a;
+      --text: #1f2621;
+      --muted: #58635b;
+      --border: #e3ddd0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Bengali", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: "Cormorant Garamond", "Noto Sans Bengali", serif;
+      letter-spacing: 0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .brand span {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--forest);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .label-mobile {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      background: var(--sage);
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.85rem 0 1.15rem;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-menu-links a {
+      padding: 0.6rem 0.25rem;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--forest);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-links a:last-child {
+      border-bottom: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.8rem 1.45rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #fffdf8;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-light);
+    }
+
+    .btn-outline {
+      border-color: var(--forest);
+      color: var(--forest);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--sage);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1.1rem;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+      background: var(--sage);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 1.06;
+      color: var(--forest);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, var(--forest) 0%, #2d4c3a 100%);
+      color: #f6f3ec;
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(30, 53, 40, 0.16);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184, 139, 74, 0.32), transparent 70%);
+      top: -60px;
+      right: -60px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-card > div,
+    .hero-card p,
+    .hero-meta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card .bn-mark {
+      font-family: "Noto Sans Bengali", sans-serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #e6cb9d;
+      padding-right: 120px;
+    }
+
+    .hero-logo {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      width: 104px;
+      height: 104px;
+      padding: 0;
+      margin: 0;
+      display: block;
+      object-fit: cover;
+      transform: none;
+      transform-origin: top right;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      z-index: 2;
+    }
+
+    .hero-card p {
+      color: rgba(246, 243, 236, 0.86);
+      font-size: 0.96rem;
+      margin: 0.75rem 0 0;
+    }
+
+    @media (min-width: 861px) {
+      .hero-card p {
+        margin-top: 2.25rem;
+      }
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 1rem;
+      font-size: 0.82rem;
+      color: rgba(246, 243, 236, 0.78);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 2.2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      color: var(--forest);
+      line-height: 1.12;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4rem;
+    }
+
+    .strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .strip .card {
+      background: var(--bg);
+    }
+
+    .product-photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px dashed #c8d2c5;
+      background: linear-gradient(145deg, #edf1eb 0%, #e4dfd2 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .product-photo img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-photo.is-empty img {
+      display: none;
+    }
+
+    .product-photo-fallback {
+      position: relative;
+      z-index: 1;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--forest);
+    }
+
+    .product-photo:not(.is-empty) .product-photo-fallback {
+      display: none;
+    }
+
+    .product-photo-fallback strong {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .product-photo-fallback code {
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.78);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+    }
+
+    .card h3 {
+      font-size: 1.55rem;
+      color: var(--forest);
+      margin-top: 0.25rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    /* Full-width Endless Horizontal Review Marquee */
+    .reviews-marquee {
+      --review-gap: 1.4rem;
+      grid-column: 1 / -1;
+      overflow: hidden;
+      width: 100%;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 3%,
+        #000 97%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 3%,
+        #000 97%,
+        transparent 100%
+      );
+    }
+
+    .reviews-track {
+      display: flex;
+      width: max-content;
+      animation: review-scroll var(--marquee-duration, 42s) linear infinite;
+      will-change: transform;
+    }
+
+    .reviews-marquee:hover .reviews-track,
+    .reviews-marquee:focus-within .reviews-track {
+      animation-play-state: paused;
+    }
+
+    .reviews-group {
+      display: flex;
+      gap: var(--review-gap);
+      padding-right: var(--review-gap);
+    }
+
+    .review-card {
+      flex: 0 0 340px;
+    }
+
+    @keyframes review-scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reviews-marquee {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .reviews-track {
+        animation: none;
+      }
+
+      .reviews-group[aria-hidden="true"] {
+        display: none;
+      }
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.45rem;
+    }
+
+    .review-quote {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .review-meta {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .review-meta strong {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    .review-meta span {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    /* Bottom Message Box */
+    .cta-box {
+      background: var(--forest);
+      color: #fffdf8;
+      border-radius: 24px;
+      padding: 2.85rem 2.2rem;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .cta-box p {
+      color: rgba(255, 253, 248, 0.82);
+      max-width: 50ch;
+      margin: 0 auto 1.6rem;
+    }
+
+    .cta-box .btn-light {
+      background: #f6f3ec;
+      color: var(--forest);
+    }
+
+    .cta-box .btn-light:hover {
+      background: #e6cb9d;
+    }
+
+    /* Footer / Credits */
+    footer {
+      padding: 2rem 0 2.6rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--forest);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--sage);
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .collection-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+      }
+
+      .collection-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .collection-grid > .card {
+        flex: 0 0 82%;
+        max-width: 320px;
+        scroll-snap-align: start;
+      }
+
+      .nav {
+        gap: 0.5rem;
+        padding: 0.75rem 0;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+        white-space: nowrap;
+      }
+
+      .brand span {
+        font-size: 0.98rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 0.45rem;
+        flex-shrink: 0;
+      }
+
+      .nav-actions .btn-sm {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.78rem;
+        line-height: 1.1;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .label-desktop {
+        display: none;
+      }
+
+      .label-mobile {
+        display: inline;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        flex-shrink: 0;
+      }
+
+      .hero {
+        padding-top: 2.8rem;
+      }
+
+      .hero-logo {
+        top: 1rem;
+        right: 1rem;
+        width: 82px;
+        height: 82px;
+      }
+
+      .hero-card .bn-mark {
+        padding-right: 96px;
+      }
+
+      .review-card {
+        flex: 0 0 285px;
+      }
+    }
+
+    @media (min-width: 861px) {
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">MOHINI <span>মোহিনী</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#collection">Collection</a>
+        <a href="#why-mohini">Why Mohini</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#order">Order</a>
+      </nav>
+      <div class="nav-actions">
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://www.facebook.com/profile.php?id=61571873901239"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="label-desktop">Message on Facebook</span>
+          <span class="label-mobile">Message</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation">
+      <div class="container mobile-menu-links">
+        <a href="#collection">Collection</a>
+        <a href="#why-mohini">Why Mohini</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#order">Order</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <span class="eyebrow">Dhaka &bull; Organic Self-Care</span>
+        <h1>Gentle botanical care for healthy hair and bright skin.</h1>
+        <p>
+          Crafted in small batches in Dhaka, <strong>MOHINI (মোহিনী)</strong> brings
+          everyday organic hair and skin essentials made without harsh fillers.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="https://www.facebook.com/profile.php?id=61571873901239"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Order via Facebook
+          </a>
+          <a class="btn btn-outline" href="#collection">Explore Products</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Brand highlight">
+        <img
+          src="mohini-logo.png"
+          alt="Mohini - মোহিনী logo"
+          class="hero-logo"
+        />
+        <div>
+          <div class="bn-mark">মোহিনী</div>
+          <p>
+            Signature botanical oil infusions and gentle daily care, prepared
+            fresh and delivered across Dhaka and nationwide.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <span>Small-Batch Organic</span>
+          <span>Dhaka, Bangladesh</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="container">
+      <div class="section-head">
+        <h2>Featured Care</h2>
+        <p>
+          Send a quick inbox message on Facebook to check current bottle sizes,
+          prices in BDT, and same-week delivery options.
+        </p>
+      </div>
+
+      <div class="grid-3 collection-grid">
+        <article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="hair-oil.jpg"
+                alt="Mohini Organic Hair Oil bottle"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              <div class="product-photo-fallback">
+                <strong>Product Photo Slot (4:3)</strong>
+                <code>hair-oil.jpg</code>
+              </div>
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Signature</span>
+              <h3>Organic Hair Combo</h3>
+              <p>
+                Slow-infused herbal oil, shampoo, and hair pack blend designed
+                to nourish roots, soften dry strands, and support everyday scalp
+                care.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Inbox for BDT price</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="glow-care.jpg"
+                alt="Mohini Natural Glow Care product"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              <div class="product-photo-fallback">
+                <strong>Product Photo Slot (4:3)</strong>
+                <code>glow-care.jpg</code>
+              </div>
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Skin Care</span>
+              <h3>Natural Glow Care</h3>
+              <p>
+                Organic face wash, brightening serum, and whitening cream for a
+                light, hydrated routine in humid weather.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Inbox for BDT price</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="hair-skin-combo.jpg"
+                alt="Mohini Healthy Skin Combo bundle"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              <div class="product-photo-fallback">
+                <strong>Product Photo Slot (4:3)</strong>
+                <code>hair-skin-combo.jpg</code>
+              </div>
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Bundle</span>
+              <h3>Mohini Healthy Skin</h3>
+              <p>
+                Pair Mohini&rsquo;s organic Bridal Ubtan, Whitening body lotion
+                with daily skincare essentials for a simple routine or a
+                thoughtful gift set.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Inbox for BDT price</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="why-mohini" class="strip">
+      <div class="container">
+        <div class="section-head">
+          <h2>Four Commitments in Every Bottle</h2>
+          <p>
+            What stays consistent across every hair oil, skincare item, and
+            combo pack we send out from Dhaka.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="tag">01 &bull; Ingredients</span>
+              <h3>Botanical First</h3>
+              <p>
+                We rely on familiar plant-based oils and herbal infusions suited
+                for regular weekly care rather than heavy synthetic fragrance.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">02 &bull; Freshness</span>
+              <h3>Small Dhaka Batches</h3>
+              <p>
+                Orders are filled from fresh local batches in Dhaka instead of
+                sitting in storage for months before reaching your shelf.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">03 &bull; Guidance</span>
+              <h3>Direct Messenger Support</h3>
+              <p>
+                Talk straight to the page before you buy—ask about scalp
+                sensitivity, humid-weather routines, or how to pair products.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">04 &bull; Delivery</span>
+              <h3>Careful Packing &amp; Dispatch</h3>
+              <p>
+                Each bottle is sealed cleanly for delivery across Dhaka and
+                nationwide, with straightforward order updates in Messenger.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="container">
+      <div class="section-head">
+        <h2>Customer Reviews</h2>
+        <p>
+          Real feedback shared by Mohini customers on Facebook and WhatsApp.
+        </p>
+      </div>
+
+      <div class="reviews-marquee" aria-label="Scrolling customer reviews">
+        <div class="reviews-track" id="reviewsTrack">
+          <div class="reviews-group" id="reviewsList">
+            <article class="card review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-quote">
+                  &ldquo;Ordered the night cream, whitening serum, and melasma
+                  serum for my mom and me. My dry skin feels much softer now,
+                  mom&rsquo;s spots look lighter, and a few aunts and
+                  sisters-in-law want to order too.&rdquo;
+                </p>
+              </div>
+              <div class="review-meta">
+                <strong>Anika Anjuman</strong>
+                <span>Night Cream &amp; Serums</span>
+              </div>
+            </article>
+
+            <article class="card review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-quote">
+                  &ldquo;Shared pieces of your soap with a few others and they
+                  all said it was really good. They want to order the soap too,
+                  and I&rsquo;ve already shared your page link.&rdquo;
+                </p>
+              </div>
+              <div class="review-meta">
+                <strong>Verified Buyer</strong>
+                <span>Natural Soap</span>
+              </div>
+            </article>
+
+            <article class="card review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-quote">
+                  &ldquo;Always sending love and prayers your way, apu. Keep
+                  moving forward—rarely have I met someone so warm and kind.
+                  Wishing you endless success.&rdquo;
+                </p>
+              </div>
+              <div class="review-meta">
+                <strong>Verified Customer</strong>
+                <span>WhatsApp Message</span>
+              </div>
+            </article>
+
+            <article class="card review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-quote">
+                  &ldquo;I&rsquo;ve been using apu&rsquo;s products for several
+                  months now. MashaAllah, it&rsquo;s hard to find anyone else
+                  offering products this great and authentic. Endless prayers
+                  and love.&rdquo;
+                </p>
+              </div>
+              <div class="review-meta">
+                <strong>Sumaiya Nur Sushri</strong>
+                <span>Facebook Review</span>
+              </div>
+            </article>
+
+            <article class="card review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-quote">
+                  &ldquo;This cream from apu&rsquo;s page is really good. It
+                  makes my feet super soft and works really well.&rdquo;
+                </p>
+              </div>
+              <div class="review-meta">
+                <strong>Nusrat Keya</strong>
+                <span>Cream &bull; Facebook Review</span>
+              </div>
+            </article>
+
+            <article class="card review-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-quote">
+                  &ldquo;The organic mehedi I ordered from you feels really
+                  good, and the stain turned out nice and dark. Thank you and
+                  best wishes.&rdquo;
+                </p>
+              </div>
+              <div class="review-meta">
+                <strong>Asma Royhana Sarkar</strong>
+                <span>Organic Mehedi &bull; Facebook Review</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="container">
+      <div class="cta-box">
+        <h2>Have a question before ordering?</h2>
+        <p>
+          Send a quick message to Mohini - মোহিনী on Facebook to check stock,
+          current BDT prices, and delivery timing.
+        </p>
+        <a
+          class="btn btn-light"
+          href="https://www.facebook.com/profile.php?id=61571873901239"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Message Mohini - মোহিনী on Facebook
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Mohini - মোহিনী &bull; Dhaka</span>
+      <div class="footer-socials" aria-label="Contact links">
+        <a
+          class="social-icon"
+          href="https://www.facebook.com/profile.php?id=61571873901239"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Mohini on Facebook"
+          title="Facebook"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.6v3h2.7v8h3.2z" />
+          </svg>
+        </a>
+        <a
+          class="social-icon"
+          href="https://wa.me/8801336987201"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Message Mohini on WhatsApp"
+          title="WhatsApp"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z" />
+          </svg>
+        </a>
+        <a
+          class="social-icon"
+          href="mailto:mohini.crafts7@gmail.com"
+          aria-label="Email Mohini"
+          title="Email"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const reviewsTrack = document.getElementById("reviewsTrack");
+    const reviewsList = document.getElementById("reviewsList");
+
+    if (reviewsTrack && reviewsList && reviewsList.children.length > 0) {
+      const clone = reviewsList.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.setAttribute("aria-hidden", "true");
+      reviewsTrack.appendChild(clone);
+
+      const secondsPerCard = 7;
+      const duration = Math.max(24, reviewsList.children.length * secondsPerCard);
+      reviewsTrack.style.setProperty("--marquee-duration", `${duration}s`);
+    }
+  </script>
+</body>
+</html>
