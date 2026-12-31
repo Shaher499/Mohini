@@ -340,10 +340,75 @@
       max-width: 58ch;
     }
 
+    /* Product collection slider */
+    .collection-slider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .collection-grid {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      flex: 1;
+      min-width: 0;
+      gap: 1.15rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 0.15rem 0.1rem 0.8rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .collection-grid::-webkit-scrollbar { display: none; }
+
+    .collection-grid > .card {
+      flex: 0 0 calc((100% - 2.3rem) / 3);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    .slider-arrow {
+      display: inline-flex;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--forest);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slider-arrow:hover {
+      background: var(--sage);
+      border-color: #c8d2c5;
+    }
+
+    .slider-arrow svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.4rem;
+    }
+
+    .collection-grid.grid-3 {
+      display: flex;
     }
 
     .grid-2 {
@@ -639,24 +704,21 @@
         grid-template-columns: 1fr;
       }
 
-      .collection-grid {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 1rem;
-        padding-bottom: 0.5rem;
-        scrollbar-width: none;
+      .collection-slider {
+        gap: 0;
       }
 
-      .collection-grid::-webkit-scrollbar {
-        display: none;
+      .collection-grid {
+        gap: 1rem;
       }
 
       .collection-grid > .card {
         flex: 0 0 82%;
-        max-width: 320px;
-        scroll-snap-align: start;
+        max-width: 340px;
+      }
+
+      .slider-arrow {
+        display: none;
       }
 
       .nav {
@@ -723,6 +785,13 @@
 
       .review-card {
         flex: 0 0 285px;
+      }
+    }
+
+    @media (min-width: 600px) and (max-width: 860px) {
+      .collection-grid > .card {
+        flex-basis: 46%;
+        max-width: none;
       }
     }
 
@@ -830,7 +899,136 @@
         </p>
       </div>
 
-      <div class="grid-3 collection-grid">
+      <div class="collection-slider">
+        <button class="slider-arrow slider-prev" type="button" aria-label="Scroll products left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="grid-3 collection-grid" id="collectionTrack">
+
+<article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="shampoo.jpg"
+                alt="Organic Shampoo"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Signature</span>
+              <h3>Organic Shampoo</h3>
+              <p>
+               A gentle, nourishing shampoo that cleanses your scalp, removes buildup, and leaves your hair feeling fresh, soft, and healthy-looking.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>300৳</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+
+<article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="Whitening-Serum.jpg"
+                alt="Whitening Serum"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Signature</span>
+              <h3>Whitening Serum</h3>
+              <p>
+                A lightweight facial serum that helps keep your skin feeling hydrated, smooth, and naturally radiant. Perfect for your everyday skincare routine.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>350৳</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+
+<article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="whitening-cream.jpg"
+                alt="Whitening cream"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Signature</span>
+              <h3>Whitening Cream</h3>
+              <p>
+                A nourishing face cream that helps keep your skin moisturized, soft, and radiant, leaving it feeling smooth and refreshed throughout the day.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>400৳</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+
+<article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="saffron-soap.jpg"
+                alt="Saffron Soap"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Signature</span>
+              <h3>Saffron Soap</h3>
+              <p>
+                A creamy goat milk soap enriched with saffron, gently cleansing the skin while leaving it feeling soft, nourished, and refreshed.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>400৳</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+
         <article class="card">
           <div>
             <div class="product-photo">
@@ -843,7 +1041,7 @@
               
             </div>
             <div style="margin-top: 1rem;">
-              <span class="tag">Signature</span>
+              <span class="tag">Bundle</span>
               <h3>Organic Hair Combo</h3>
               <p>
                 Slow-infused herbal oil, shampoo, and hair pack blend designed
@@ -853,7 +1051,7 @@
             </div>
           </div>
           <div class="card-foot">
-            <span>Inbox for BDT price</span>
+            <span>700৳</span>
             <a
               href="https://www.facebook.com/profile.php?id=61571873901239"
               target="_blank"
@@ -876,8 +1074,8 @@
               
             </div>
             <div style="margin-top: 1rem;">
-              <span class="tag">Skin Care</span>
-              <h3>Natural Glow Care</h3>
+              <span class="tag">Bundle</span>
+              <h3>Mohini Glow Care</h3>
               <p>
                 Organic face wash, brightening serum, and whitening cream for a
                 light, hydrated routine in humid weather.
@@ -885,7 +1083,7 @@
             </div>
           </div>
           <div class="card-foot">
-            <span>Inbox for BDT price</span>
+            <span>850৳</span>
             <a
               href="https://www.facebook.com/profile.php?id=61571873901239"
               target="_blank"
@@ -911,13 +1109,13 @@
               <span class="tag">Bundle</span>
               <h3>Mohini Healthy Skin</h3>
               <p>
-               Pair Mohini's organic Bridal Ubtan and whitening body lotion with daily skincare essentials for a simple routine or a thoughtful gift set.
+               Pair Mohini's organic Bridal Ubtan and whitening body lotion with skincare serum, saffron soap for a simple routine or a thoughtful gift set.
 
               </p>
             </div>
           </div>
           <div class="card-foot">
-            <span>Inbox for BDT price</span>
+            <span>1200৳</span>
             <a
               href="https://www.facebook.com/profile.php?id=61571873901239"
               target="_blank"
@@ -927,6 +1125,72 @@
             </a>
           </div>
         </article>
+
+
+<article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="mehedi.jpg"
+                alt="Organic Mehedi"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Signature</span>
+              <h3>Organic Mehedi</h3>
+              <p>
+                A natural, gentle hair treatment made with organic henna, helping condition your hair while adding a rich, beautiful tint and a fresh, healthy-looking shine.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>100৳</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article><article class="card">
+          <div>
+            <div class="product-photo">
+              <img
+                src="zahra.jpg"
+                alt="Organic Perfume"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('is-empty')"
+              />
+              
+            </div>
+            <div style="margin-top: 1rem;">
+              <span class="tag">Signature</span>
+              <h3>Organic Perfume</h3>
+              <p>
+               A refreshing, long-lasting organic perfume with a delightful fragrance that keeps you feeling fresh, confident, and naturally elegant throughout the day.
+              </p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>300৳</span>
+            <a
+              href="https://www.facebook.com/profile.php?id=61571873901239"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order &rarr;
+            </a>
+          </div>
+        </article>
+
+        </div>
+        <button class="slider-arrow slider-next" type="button" aria-label="Scroll products right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
       </div>
     </section>
 
@@ -1173,6 +1437,62 @@
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    const collectionTrack = document.getElementById("collectionTrack");
+    const collectionPrev = document.querySelector(".slider-prev");
+    const collectionNext = document.querySelector(".slider-next");
+
+    if (collectionTrack && collectionPrev && collectionNext) {
+      const getProductStep = () => {
+        const card = collectionTrack.querySelector(".card");
+        if (!card) return 320;
+        const styles = window.getComputedStyle(collectionTrack);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+        return card.getBoundingClientRect().width + gap;
+      };
+
+      const scrollProducts = (direction) => {
+        const maxScroll = collectionTrack.scrollWidth - collectionTrack.clientWidth;
+        if (direction > 0 && maxScroll - collectionTrack.scrollLeft <= 3) {
+          collectionTrack.scrollTo({ left: 0, behavior: "smooth" });
+          return;
+        }
+        if (direction < 0 && collectionTrack.scrollLeft <= 3) {
+          collectionTrack.scrollTo({ left: maxScroll, behavior: "smooth" });
+          return;
+        }
+        collectionTrack.scrollBy({ left: direction * getProductStep(), behavior: "smooth" });
+      };
+
+      collectionPrev.addEventListener("click", () => scrollProducts(-1));
+      collectionNext.addEventListener("click", () => scrollProducts(1));
+
+      // Advance by one product every three seconds and restart at the first product.
+      let autoSlideTimer;
+      const startAutoSlide = () => {
+        window.clearInterval(autoSlideTimer);
+        autoSlideTimer = window.setInterval(() => {
+          const maxScroll = collectionTrack.scrollWidth - collectionTrack.clientWidth;
+          if (maxScroll <= 3) return;
+          if (maxScroll - collectionTrack.scrollLeft <= 3) {
+            collectionTrack.scrollTo({ left: 0, behavior: "smooth" });
+          } else {
+            collectionTrack.scrollBy({ left: getProductStep(), behavior: "smooth" });
+          }
+        }, 3000);
+      };
+      const stopAutoSlide = () => window.clearInterval(autoSlideTimer);
+
+      collectionTrack.addEventListener("mouseenter", stopAutoSlide);
+      collectionTrack.addEventListener("mouseleave", startAutoSlide);
+      collectionTrack.addEventListener("focusin", stopAutoSlide);
+      collectionTrack.addEventListener("focusout", startAutoSlide);
+      collectionTrack.addEventListener("touchstart", stopAutoSlide, { passive: true });
+      collectionTrack.addEventListener("touchend", startAutoSlide, { passive: true });
+      collectionPrev.addEventListener("click", startAutoSlide);
+      collectionNext.addEventListener("click", startAutoSlide);
+      startAutoSlide();
+    }
 
     const reviewsTrack = document.getElementById("reviewsTrack");
     const reviewsList = document.getElementById("reviewsList");
